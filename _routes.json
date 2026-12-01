@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/jugar", "/jugar/*", "/socket.io/*", "/qr.svg"],
+  "exclude": []
+}
