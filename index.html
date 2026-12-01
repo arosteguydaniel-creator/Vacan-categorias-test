@@ -265,7 +265,7 @@ dialog h3 { font-family: var(--f-display); font-weight: 400; margin: 12px 0 4px;
         <p style="margin:0;font-weight:800;line-height:1.35">Responde verdadero o falso y usa tus cartas de acción para cambiar las respuestas de tus rivales. El primer cubo que llega al 10 es el más vacán.</p>
       </div>
       <button class="btn modo principal" id="ir-mesa"><img src="assets/vaca-pregunta.webp" alt=""><b>App de preguntas para el juego de mesa</b></button>
-      <button class="btn modo blanco" id="ir-jugar"><img src="assets/vaca-portada.webp" alt=""><b>App digital para jugar contra robots</b></button>
+      <a class="btn modo blanco" id="ir-online" href="https://quieneselmasvacan.pages.dev/jugar/" style="text-decoration:none;color:inherit"><img src="assets/vaca-portada.webp" alt=""><b>Jugar en línea con amigos (o con bots)</b></a>
       <button class="btn azul" id="ver-reglas">Ver reglas</button>
       <p class="pie">Danny Blue Jet · Imnoveja · 2 a 8 jugadores · 8+ · 15 a 30 min</p>
     </div>
@@ -636,7 +636,9 @@ dialog h3 { font-family: var(--f-display); font-weight: 400; margin: 12px 0 4px;
 
   const vistas = ["v-inicio", "v-config", "v-juego", "v-mesa"];
   function ver(id) { vistas.forEach((v) => ($("#" + v).hidden = v !== id)); window.scrollTo(0, 0); }
-  $("#ir-jugar").onclick = () => ver("v-config");
+  // Jugar en línea: el multijugador (cada uno desde su celular; el host puede agregar hasta 3 bots).
+  // En Cloudflare Pages (también en las vistas previas) se abre en el mismo sitio, en /jugar/.
+  if (location.hostname.endsWith("pages.dev")) $("#ir-online").href = "/jugar/";
   $("#ir-mesa").onclick = () => abrirMesa();
   $("#ver-reglas").onclick = () => $("#reglas").showModal();
   document.querySelectorAll("[data-reglas]").forEach((b) => (b.onclick = () => $("#reglas").showModal()));
