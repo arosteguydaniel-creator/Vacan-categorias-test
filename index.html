@@ -566,7 +566,8 @@ dialog h3 { font-family: var(--f-display); font-weight: 400; margin: 12px 0 4px;
       ["Franz Kafka pidió que quemaran todas sus obras tras su muerte.", true, "Su amigo Max Brod desobedeció y las publicó."],
       ["Diego Velázquez trabajó como pintor de la corte del rey de España.", true, "Sirvió a Felipe IV."],
     ] },
-    finanzas: { nombre: "Educación financiera (+14)", soloMayores: true, preguntas: [
+    // oculta: Daniel (1 dic 2026) la sacó de la app; las preguntas quedan guardadas por si vuelve.
+    finanzas: { nombre: "Educación financiera (+14)", soloMayores: true, oculta: true, preguntas: [
       ["Tu ingreso es todo el dinero que recibes, aunque sea una mesada o un regalo.", true, "El libro dice: anota cada peso que recibas, eso es tu ingreso."],
       ["Si a tus ingresos les restas tus gastos, obtienes tu saldo.", true, "Ingresos menos gastos = saldo (sobrante o faltante)."],
       ["Un presupuesto sirve solo para las empresas, no para las personas.", false, "Las personas y las familias también hacen su presupuesto mensual."],
@@ -665,7 +666,7 @@ dialog h3 { font-family: var(--f-display); font-weight: 400; margin: 12px 0 4px;
   grupo("#op-color", COLORES.map((c) => ({ v: c.id, c })), "color", (b, it) => { b.classList.add("chip-color"); b.style.background = it.c.hex; b.title = it.c.nombre; b.setAttribute("aria-label", "Vaca " + it.c.nombre); });
   grupo("#op-bots", [1, 2, 3, 4, 5, 6, 7].map((n) => ({ v: n })), "bots", (b, it) => (b.textContent = it.v));
   grupo("#op-nivel", [{ v: "facil", t: "Poco" }, { v: "normal", t: "Bastante" }, { v: "dificil", t: "Mucho" }], "nivel", (b, it) => (b.textContent = it.t));
-  grupo("#op-cat", [{ v: "mezcla", t: "Mezcla de todo" }, ...Object.entries(CATEGORIAS).map(([k, c]) => ({ v: k, t: c.nombre }))], "cat", (b, it) => (b.textContent = it.t));
+  grupo("#op-cat", [{ v: "mezcla", t: "Mezcla de todo" }, ...Object.entries(CATEGORIAS).filter(([, c]) => !c.oculta).map(([k, c]) => ({ v: k, t: c.nombre }))], "cat", (b, it) => (b.textContent = it.t));
 
   // ---------- Partida contra la app ----------
 
@@ -1150,7 +1151,7 @@ dialog h3 { font-family: var(--f-display); font-weight: 400; margin: 12px 0 4px;
     mesaPantalla("mesa-cats");
     const el = $("#lista-cat");
     el.innerHTML = "";
-    [...Object.entries(CATEGORIAS).map(([k, c]) => [k, c.nombre]), ["mezcla", "Mezcla de todo"]].forEach(([k, nombre]) => {
+    [...Object.entries(CATEGORIAS).filter(([, c]) => !c.oculta).map(([k, c]) => [k, c.nombre]), ["mezcla", "Mezcla de todo"]].forEach(([k, nombre]) => {
       const b = document.createElement("button");
       b.className = "btn" + (k === "mezcla" ? " blanco" : "");
       b.textContent = nombre;
